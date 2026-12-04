@@ -1,23 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { OssarynHome } from "@/components/ossaryn-home";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Ossaryn | Thoughtful Nutrition & Everyday Wellness" },
+      {
+        name: "description",
+        content:
+          "Explore the Ossaryn nutrition and wellness brand concept: clear product information, practical education, and routines shaped around everyday life.",
+      },
+      { property: "og:title", content: "Ossaryn | Thoughtful Nutrition & Everyday Wellness" },
+      {
+        property: "og:description",
+        content:
+          "A portfolio concept for thoughtful nutrition, clear information, and everyday wellness routines.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: OssarynHome,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}

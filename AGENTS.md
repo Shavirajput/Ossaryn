@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep the Ossaryn portfolio storefront within the existing TanStack Start app and route its single initial page at `/`; the brief scopes this build to the homepage, so preserve that stack and avoid parallel routing systems.
