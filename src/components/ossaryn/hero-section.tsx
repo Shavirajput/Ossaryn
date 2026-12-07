@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -37,10 +38,10 @@ export function HeroSection() {
                   size="lg"
                   className="h-12 rounded-sm px-6 font-display text-sm font-medium shadow-none whitespace-nowrap"
                 >
-                  <a href="#featured">
+                  <Link to="/shop">
                     Explore the concept range
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
+                  </Link>
                 </Button>
 
                 <Button
@@ -49,7 +50,7 @@ export function HeroSection() {
                   size="lg"
                   className="h-12 rounded-sm border-primary/30 bg-transparent px-6 font-display text-sm font-medium text-ink shadow-none hover:bg-stone-wash hover:text-ink whitespace-nowrap"
                 >
-                  <a href="#about">Our philosophy</a>
+                  <Link to="/about">Our philosophy</Link>
                 </Button>
               </div>
             </div>

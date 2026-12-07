@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { X } from "lucide-react";
 
 export function AnnouncementBar() {
@@ -14,12 +15,12 @@ export function AnnouncementBar() {
           <span aria-hidden="true" className="text-sage">
             ·
           </span>
-          <a
-            href="#project-note"
+          <Link
+            to="/about"
             className="underline decoration-primary-foreground/40 underline-offset-4 transition-colors hover:text-sunbeam hover:decoration-sunbeam"
           >
             Illustrative products and sample CAD pricing only
-          </a>
+          </Link>
         </p>
         <button
           type="button"

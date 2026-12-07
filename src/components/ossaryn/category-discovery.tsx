@@ -1,9 +1,18 @@
+import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
 import { DISCOVERY_CATEGORIES, type CategoryId } from "@/data/ossaryn";
 
 type CategoryDiscoveryProps = {
-  onSelectCategory: (category: CategoryId) => void;
+  onSelectCategory?: (category: CategoryId) => void;
+};
+
+const DISCOVERY_ROUTES = {
+  foundations: "/collections/daily-foundations" as const,
+  active: "/collections/active-living" as const,
+  evening: "/collections/targeted-wellness" as const,
+  all: "/about" as const,
+  hydration: "/collections/targeted-wellness" as const,
 };
 
 export function CategoryDiscovery({ onSelectCategory }: CategoryDiscoveryProps) {
@@ -31,33 +40,36 @@ export function CategoryDiscovery({ onSelectCategory }: CategoryDiscoveryProps) 
         </div>
 
         <div className="grid border-t border-border sm:grid-cols-2 lg:grid-cols-4">
-          {DISCOVERY_CATEGORIES.map((item) => (
-            <a
-              key={item.title}
-              href={item.targetSection}
-              onClick={() => {
-                if (item.filterCategory) {
-                  onSelectCategory(item.filterCategory);
-                }
-              }}
-              className="group flex min-h-48 flex-col justify-between border-b border-border py-7 transition-colors hover:bg-stone-wash/60 sm:px-6 sm:odd:border-r lg:border-r lg:last:border-r-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-display text-xs font-medium tabular-nums text-earth">
-                  {item.index}
-                </span>
-                <ArrowUpRight
-                  className="h-4 w-4 text-muted-foreground transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-forest"
-                  aria-hidden="true"
-                />
-              </div>
+          {DISCOVERY_CATEGORIES.map((item) => {
+            const destination = DISCOVERY_ROUTES[item.id];
+            return (
+              <Link
+                key={item.title}
+                to={destination}
+                onClick={() => {
+                  if (item.filterCategory && onSelectCategory) {
+                    onSelectCategory(item.filterCategory);
+                  }
+                }}
+                className="group flex min-h-48 flex-col justify-between border-b border-border py-7 transition-colors hover:bg-stone-wash/60 sm:px-6 sm:odd:border-r lg:border-r lg:last:border-r-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-display text-xs font-medium tabular-nums text-earth">
+                    {item.index}
+                  </span>
+                  <ArrowUpRight
+                    className="h-4 w-4 text-muted-foreground transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-forest"
+                    aria-hidden="true"
+                  />
+                </div>
 
-              <div className="mt-8">
-                <h3 className="font-display text-lg font-semibold text-ink">{item.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.description}</p>
-              </div>
-            </a>
-          ))}
+                <div className="mt-8">
+                  <h3 className="font-display text-lg font-semibold text-ink">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.description}</p>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>

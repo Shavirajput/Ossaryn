@@ -1,4 +1,5 @@
-import { ShoppingBag } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight, ShoppingBag } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -157,10 +158,19 @@ export function FeaturedProducts({
           ))}
         </div>
 
-        <p className="mt-10 border-t border-border pt-5 text-xs leading-5 text-muted-foreground">
-          Illustrative sample pricing shown in Canadian dollars. No product formulas, nutritional
-          panels, or regulatory approvals are represented.
-        </p>
+        <div className="mt-10 flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs leading-5 text-muted-foreground">
+            Illustrative sample pricing shown in Canadian dollars. No product formulas, nutritional
+            panels, or regulatory approvals are represented.
+          </p>
+          <Link
+            to="/shop"
+            className="inline-flex min-h-10 shrink-0 items-center gap-1.5 font-display text-xs font-medium text-forest transition-colors hover:text-ink whitespace-nowrap focus-visible:outline-none focus-visible:underline"
+          >
+            <span>Browse full collection</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     </section>
   );

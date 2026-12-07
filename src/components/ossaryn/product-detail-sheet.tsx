@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Check, ShoppingBag } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ArrowUpRight, Check, ShoppingBag } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -144,7 +145,7 @@ export function ProductDetailSheet({ product, onClose, onAddToCart }: ProductDet
               </p>
             </div>
 
-            <div className="border-t border-border bg-card px-6 py-4">
+            <div className="space-y-2.5 border-t border-border bg-card px-6 py-4">
               <Button
                 type="button"
                 size="lg"
@@ -160,6 +161,16 @@ export function ProductDetailSheet({ product, onClose, onAddToCart }: ProductDet
                   <ShoppingBag className="h-4 w-4" aria-hidden="true" />
                 </span>
               </Button>
+
+              <Link
+                to="/products/$slug"
+                params={{ slug: product.slug }}
+                onClick={onClose}
+                className="flex min-h-10 w-full items-center justify-center gap-1.5 font-display text-xs font-medium text-forest transition-colors hover:text-ink focus-visible:outline-none focus-visible:underline"
+              >
+                <span>Open full product page</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
             </div>
           </div>
         )}

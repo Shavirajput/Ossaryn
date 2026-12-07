@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -50,7 +51,7 @@ export function CartDrawer({
               </span>
             </SheetTitle>
             <SheetDescription className="text-xs text-muted-foreground">
-              Illustrative items only. Checkout and payment are not enabled.
+              Illustrative items only. Demo checkout preview—no real payments are processed.
             </SheetDescription>
           </SheetHeader>
 
@@ -61,8 +62,8 @@ export function CartDrawer({
                 Your concept bag is empty.
               </p>
               <p className="mt-2 max-w-xs text-sm leading-6 text-muted-foreground">
-                Add any illustrative product from the homepage assortment to preview bag controls
-                and totals.
+                Add any illustrative product from the homepage or Shop collection to preview bag
+                controls and totals.
               </p>
               <Button
                 type="button"
@@ -80,17 +81,30 @@ export function CartDrawer({
                     key={`${line.product.id}-${line.cadence}`}
                     className="grid grid-cols-[4.5rem_minmax(0,1fr)_auto] items-start gap-4 border-b border-border py-5"
                   >
-                    <MediaFrame
-                      src={line.product.imageUrl}
-                      alt={line.product.imageAlt}
-                      fallbackTitle={line.product.name}
-                      aspectClassName="aspect-square"
-                    />
+                    <Link
+                      to="/products/$slug"
+                      params={{ slug: line.product.slug }}
+                      onClick={() => onOpenChange(false)}
+                      aria-label={`View ${line.product.name} product page`}
+                      className="block focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                    >
+                      <MediaFrame
+                        src={line.product.imageUrl}
+                        alt={line.product.imageAlt}
+                        fallbackTitle={line.product.name}
+                        aspectClassName="aspect-square"
+                      />
+                    </Link>
 
                     <div className="min-w-0">
-                      <p className="truncate font-display text-sm font-semibold text-ink">
+                      <Link
+                        to="/products/$slug"
+                        params={{ slug: line.product.slug }}
+                        onClick={() => onOpenChange(false)}
+                        className="block truncate font-display text-sm font-semibold text-ink transition-colors hover:text-forest focus-visible:outline-none focus-visible:underline"
+                      >
                         {line.product.name}
-                      </p>
+                      </Link>
                       <p className="mt-0.5 text-xs text-muted-foreground">
                         {formatCadenceLabel(line.cadence)}
                       </p>
@@ -154,16 +168,28 @@ export function CartDrawer({
                   </span>
                 </div>
                 <p className="mt-2.5 text-xs leading-5 text-muted-foreground">
-                  This is a non-transactional portfolio demonstration. No order, charge, or shipment
-                  will be created.
+                  Demo checkout preview—no real payment is charged and no physical parcel is
+                  dispatched.
                 </p>
-                <Button
-                  type="button"
-                  disabled
-                  className="mt-4 h-12 w-full rounded-sm font-display text-sm font-medium shadow-none"
-                >
-                  Checkout unavailable in concept preview
-                </Button>
+                <div className="mt-4 grid gap-2">
+                  <Button
+                    asChild
+                    className="h-11 w-full rounded-sm font-display text-sm font-medium shadow-none"
+                  >
+                    <Link to="/checkout" onClick={() => onOpenChange(false)}>
+                      Proceed to Checkout
+                    </Link>
+                  </Button>
+                  <Button
+                    asChild
+                    variant="outline"
+                    className="h-11 w-full rounded-sm border-border bg-transparent font-display text-xs font-medium text-ink shadow-none hover:bg-stone-wash"
+                  >
+                    <Link to="/cart" onClick={() => onOpenChange(false)}>
+                      View full shopping bag
+                    </Link>
+                  </Button>
+                </div>
               </div>
             </>
           )}
