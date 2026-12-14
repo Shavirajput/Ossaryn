@@ -1,0 +1,6 @@
+[build]
+  command = "bun run build"
+  # TanStack Start builds through Nitro, which detects Netlify and uses its
+  # Netlify preset: static client assets go to `dist`, and the SSR server goes
+  # to `.netlify/functions-internal/server` (picked up automatically).
+  publish = "dist"
